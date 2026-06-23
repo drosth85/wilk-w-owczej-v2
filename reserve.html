@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claim your number — Drop No.03 · Wilk w Owczej</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style-order.css">
+  <link rel="stylesheet" href="style-order-v2.css">
+  <link rel="icon" href="assets/logo.png">
+</head>
+<body>
+
+  <!-- persistent drop-truth strip -->
+  <div class="statusbar" id="strip">
+    <span class="dot"></span>
+    <span>Drop No.03 — Open</span>
+    <span class="sep">·</span>
+    <span>Closes Jul 14</span>
+    <span class="sep mobile-hide">·</span>
+    <span id="count" class="mobile-hide">—</span>
+    <span class="sep">·</span>
+    <span id="claimed">92 of 100</span>
+  </div>
+
+  <div class="rsv" id="flow">
+    <!-- top bar -->
+    <div class="rsv-bar">
+      <a class="logo" href="index.html"><img src="assets/logo.png" alt="Wilk w Owczej"></a>
+      <span class="closing">Window closes in <b id="count2">—</b></span>
+      <a class="x" href="index.html#run">Leave ✕</a>
+    </div>
+
+    <div class="rsv-body">
+      <!-- ── steps ── -->
+      <main class="rsv-main">
+        <div class="stepper" id="stepper">
+          <span class="s active" data-s="1"><span class="sn">No.01</span>Spec</span>
+          <span class="s" data-s="2"><span class="sn">No.02</span>Deposit</span>
+          <span class="s" data-s="3"><span class="sn">No.03</span>Details</span>
+          <span class="s" data-s="4"><span class="sn">No.04</span>Review</span>
+          <span class="s" data-s="5"><span class="sn">No.05</span>Claimed</span>
+        </div>
+
+        <!-- No.01 — CONFIGURE -->
+        <section class="step-panel active" data-panel="1">
+          <span class="kicker">Your piece — built to your spec</span>
+          <h2>Configure your piece.</h2>
+          <p class="lead">This is what gets sewn. Pick it, then we make it — once, to your number.</p>
+
+          <div class="config">
+            <!-- live preview -->
+            <div class="preview">
+              <div class="frame"><img id="prevImg" src="assets/img/products/husky-mieta.webp" alt="Selected piece"></div>
+              <div class="cap" id="prevCap"><b>Husky 2.0</b><br>Short sleeve · Full merino · Mięta</div>
+            </div>
+
+            <!-- options -->
+            <div class="opts">
+              <div class="opt">
+                <span class="optlabel">Colour</span>
+                <div class="swatches" id="swatches">
+                  <input type="radio" name="colour" id="cMieta" value="mieta" checked><label for="cMieta"><span class="sw" style="background:#2f8f86"></span>Mięta<small class="cc" id="cc-mieta"></small></label>
+                  <input type="radio" name="colour" id="cSliwka" value="sliwka"><label for="cSliwka"><span class="sw" style="background:#7c4a5b"></span>Śliwka<small class="cc" id="cc-sliwka"></small></label>
+                  <input type="radio" name="colour" id="cZielen" value="zielen"><label for="cZielen"><span class="sw" style="background:#2f4a3f"></span>Bałtycka zieleń<small class="cc" id="cc-zielen"></small></label>
+                  <input type="radio" name="colour" id="cGrafit" value="grafit"><label for="cGrafit"><span class="sw" style="background:#566571"></span>Grafit<small class="cc" id="cc-grafit"></small></label>
+                  <input type="radio" name="colour" id="cCzern" value="czern"><label for="cCzern"><span class="sw" style="background:#17181a"></span>Czerń<small class="cc" id="cc-czern"></small></label>
+                </div>
+                <div class="colour-status" id="colourStatus"></div>
+                <p class="micro" style="margin-top:.6rem">Each colour is its own cloth — we only cut it once enough of you pick it.</p>
+              </div>
+
+              <div class="opt">
+                <span class="optlabel">Sleeve</span>
+                <div class="opt-tabs" id="sleeveTabs">
+                  <input type="radio" name="sleeve" id="slShort" value="Short" checked><label for="slShort">Short<small>SS</small></label>
+                  <input type="radio" name="sleeve" id="slLong" value="Long"><label for="slLong">Long<small>LS</small></label>
+                </div>
+              </div>
+
+              <div class="opt">
+                <span class="optlabel">Weight</span>
+                <div class="opt-tabs" id="weightTabs">
+                  <input type="radio" name="weight" id="wCold" value="Full merino" checked><label for="wCold">Cold days<small>Full merino</small></label>
+                  <input type="radio" name="weight" id="wWarm" value="UltraLight"><label for="wWarm">Warm days<small>UltraLight</small></label>
+                </div>
+              </div>
+
+              <div class="opt">
+                <span class="optlabel">Size · <span id="packNote" style="text-transform:none;letter-spacing:0;color:var(--ash);font-weight:400"></span></span>
+                <div class="size-grid" id="sizeGrid">
+                  <input type="radio" name="size" id="szXS" value="XS"><label for="szXS">XS</label>
+                  <input type="radio" name="size" id="szS" value="S"><label for="szS">S</label>
+                  <input type="radio" name="size" id="szM" value="M"><label for="szM">M</label>
+                  <input type="radio" name="size" id="szL" value="L"><label for="szL">L</label>
+                  <input type="radio" name="size" id="szXL" value="XL"><label for="szXL">XL</label>
+                  <input type="radio" name="size" id="szXXL" value="XXL"><label for="szXXL">XXL</label>
+                </div>
+                <p class="micro" style="margin-top:1rem">Every size, made to order — nothing sells out. Cut lean; size up if you live between two numbers.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-nav">
+            <button class="cta cta--blood" id="toDeposit" disabled>Hold this spec <span class="arr">→</span></button>
+            <a class="back" href="index.html#run">Back to the drop</a>
+          </div>
+        </section>
+
+        <!-- No.02 — DEPOSIT -->
+        <section class="step-panel" data-panel="2">
+          <span class="kicker">The deposit — earnest, not a discount</span>
+          <h2>Put skin<br>in the game.</h2>
+          <div style="display:flex;align-items:baseline;gap:1rem;margin:2.2rem 0 .4rem">
+            <span class="dropno" style="font-size:clamp(3rem,8vw,5rem)">€39</span>
+            <span class="kicker">held for the cut, not a fee</span>
+          </div>
+          <p class="body" id="depMath">You pay €39 now. Balance €351 when the run is sewn. Total €390. No surprises, no upsell.</p>
+          <p class="micro" style="font-style:normal;color:var(--ink);margin-top:1.4rem">€39 isn’t a discount and it isn’t a fee. It’s you betting €39 that you mean it. Deposits are for people who aren’t sure. The €39 is for people who are.</p>
+
+          <div class="field">
+            <label>Card — mock, nothing is charged</label>
+            <input type="text" id="card" placeholder="0000 0000 0000 0000" inputmode="numeric" autocomplete="off">
+          </div>
+          <div class="pay-opts" id="payOpts">
+            <input type="radio" name="pay" id="payDep" value="deposit" checked>
+            <label for="payDep"><span><span class="po-t">Deposit €39 now</span><span class="po-d">Balance on dispatch. Sew or refund — no third option.</span></span><span class="po-amt">€39</span></label>
+            <input type="radio" name="pay" id="payFull" value="full">
+            <label for="payFull"><span><span class="po-t">Pay in full now</span><span class="po-d">Same number, settled. No discount, no queue jump.</span></span><span class="po-amt" id="fullAmt">€390</span></label>
+          </div>
+          <p class="mock-note">Front-end prototype — no real payment is taken. The balance lands when there’s an actual garment to attach it to, not a day before.</p>
+          <div class="step-nav">
+            <button class="cta cta--blood" id="toDetails">Lock my number — <span id="lockAmt">€39</span> <span class="arr">→</span></button>
+            <button class="back" data-back="1">Back</button>
+          </div>
+        </section>
+
+        <!-- No.03 — DETAILS -->
+        <section class="step-panel" data-panel="3">
+          <span class="kicker">Details — for the parcel, not the newsletter</span>
+          <h2>Where it ships.<br>Who you are.</h2>
+          <div class="field"><label>Name — goes on the run sheet</label><input type="text" id="fName" autocomplete="name"></div>
+          <div class="field"><label>Email — where your number + balance land</label><input type="email" id="fEmail" autocomplete="email"></div>
+          <div class="field"><label>Shipping address</label><input type="text" id="fAddr" placeholder="Country first, then the rest" autocomplete="street-address"></div>
+          <div class="field"><label>Phone — courier only, optional</label><input type="tel" id="fPhone" autocomplete="tel"></div>
+          <label style="display:flex;gap:.7rem;align-items:center;margin-top:1.8rem;font-size:.86rem;color:var(--ash);cursor:pointer">
+            <input type="checkbox" id="fWl" style="width:auto"> Tell me when No.04 opens.
+          </label>
+          <p class="micro">No account. No password to forget. No 3am email telling you your order matters to us.</p>
+          <div class="step-nav">
+            <button class="cta cta--blood" id="toReview">Review the claim <span class="arr">→</span></button>
+            <button class="back" data-back="2">Back</button>
+          </div>
+        </section>
+
+        <!-- No.04 — REVIEW -->
+        <section class="step-panel" data-panel="4">
+          <span class="kicker">Last look before the stamp</span>
+          <h2>Read it back.</h2>
+          <div style="margin-top:2rem" id="reviewRows"></div>
+          <p class="body soft" style="margin-top:1.4rem">On payment you become <b id="provNo" style="color:var(--ink)">No.__ of 100</b> in Drop No.03.</p>
+          <p class="micro" style="color:var(--blood);font-style:normal">Your size and number are held for 15 min. Walk away and they go back in the run.</p>
+          <label style="display:flex;gap:.7rem;align-items:flex-start;margin-top:1.6rem;font-size:.9rem;cursor:pointer">
+            <input type="checkbox" id="fConfirm" style="width:auto;margin-top:.3rem"> <span>I know nothing’s in stock. It gets sewn because I asked.</span>
+          </label>
+          <p class="micro">Last exit before you own a piece that doesn’t exist yet. Most people don’t take the exit. Read the size once more.</p>
+          <div class="step-nav">
+            <button class="cta cta--blood" id="doClaim" disabled>Claim my number — <span id="claimAmt">€39</span> <span class="arr">→</span></button>
+            <button class="back" data-back="3">Back</button>
+          </div>
+        </section>
+
+        <!-- No.05 placeholder (confirmation rendered in overlay) -->
+        <section class="step-panel" data-panel="5">
+          <span class="kicker">Numbered — and now it exists</span>
+          <h2 id="procMsg">Pulling your number…</h2>
+        </section>
+      </main>
+
+      <!-- ── summary rail ── -->
+      <aside class="rsv-side summary">
+        <span class="kicker">Your claim · Drop No.03</span>
+        <div class="piece-name" id="sumName">The Ride System</div>
+        <div class="piece-sub" id="sumSub">Base + Jersey + Cap · Drop No.03</div>
+        <div class="sum-list">
+          <div class="sum-row"><span class="k">Colour</span><span class="v" id="sumColour">Mięta</span></div>
+          <div class="sum-row"><span class="k">Sleeve</span><span class="v" id="sumSleeve">Short</span></div>
+          <div class="sum-row"><span class="k">Weight</span><span class="v" id="sumWeight">Full merino</span></div>
+          <div class="sum-row"><span class="k">Size</span><span class="v" id="sumSize">—</span></div>
+          <div class="sum-row"><span class="k">Piece total</span><span class="v" id="sumTotal">€390</span></div>
+          <div class="sum-row"><span class="k">Deposit today</span><span class="v" id="sumDep">€39</span></div>
+          <div class="sum-row"><span class="k">Balance on dispatch</span><span class="v" id="sumBal">€351</span></div>
+          <div class="sum-row total"><span class="k">Due now</span><span class="v" id="sumDue">€39</span></div>
+        </div>
+        <div class="reassure">
+          <span>We sew or we refund. No third option.</span>
+          <span>Ships as one batch, September.</span>
+          <span>Sold to a number, never to a shelf.</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION -->
+  <section class="rsv-confirm" id="confirm">
+    <div class="inner">
+      <span class="kicker">Numbered — and now it exists</span>
+      <div class="num" id="bigNum">You’re <b>No.93</b><br>of 100.</div>
+      <h2 id="cfHead">Drop No.03 — claimed.</h2>
+      <p id="cfBody">This morning it was imaginary. Now it’s on the cutting list in your size. €39 down, €351 when there’s an actual garment to charge it to. Ships in a September batch, with everyone else who refused the herd.</p>
+      <div style="display:flex;gap:1.6rem;justify-content:center;flex-wrap:wrap">
+        <a class="cta cta--blood" href="index.html#archive">Back to the Index <span class="arr">→</span></a>
+        <a class="cta" href="#" id="cal">Add to calendar — Jul 14</a>
+      </div>
+      <p class="micro" style="margin-top:2.4rem">Tell no one. Or tell everyone. The number’s yours either way. The other fifty-seven are still imaginary.</p>
+    </div>
+  </section>
+
+  <script>
+    // ── piece data ──
+    const DEPOSIT = 39;
+    const PIECES = {
+      'base':        {name:'The Base',         price:149, sub:'Base layer · Drop No.03',            seq:100, next:93, incl:['Merino Base Layer ×1','Run No.03 number card ×1']},
+      'husky':       {name:'The Husky',        price:249, sub:'Jersey · Drop No.03',                seq:100, next:93, incl:['Husky Jersey ×1','Run No.03 number card ×1']},
+      'ride-system': {name:'The Ride System',  price:390, sub:'Base + Jersey + Cap · Drop No.03',   seq:100, next:93, incl:['Husky Jersey ×1','Merino Base Layer ×1','Merino Cap ×1','Run No.03 number card ×1']},
+      'pack-of-one': {name:'The Pack of One',   price:590, sub:'Everything · numbered · Drop No.03', seq:8,   next:6,  incl:['Husky Jersey ×1','Merino Base Layer ×1','Merino Cap ×1','Merino socks ×1','Numbered run card ×1']},
+    };
+    const params = new URLSearchParams(location.search);
+    const KEY = PIECES[params.get('piece')] ? params.get('piece') : 'ride-system';
+    const P = PIECES[KEY];
+    const $ = s => document.querySelector(s);
+    const eur = n => '€' + n;
+
+    // state
+    let state = { size:null, pay:'deposit', colour:'mieta', sleeve:'Short', weight:'Full merino' };
+
+    // ── configurator ──
+    // each colour = its own fabric run; it only gets sewn once enough people pick it.
+    const COLOURS = {
+      mieta:  {name:'Mięta',           count:41, need:50},
+      sliwka: {name:'Śliwka',          count:23, need:50},
+      zielen: {name:'Bałtycka zieleń', count:48, need:50},
+      grafit: {name:'Grafit',          count:12, need:50},
+      czern:  {name:'Czerń',           count:31, need:50},
+    };
+    // pick the closest real photo for the chosen sleeve / weight / colour,
+    // so the preview visibly changes when you change ANY of them.
+    function previewImg(){
+      const { colour, sleeve, weight } = state;
+      if (weight === 'UltraLight') return 'lajka-ultralight.webp';   // the light build
+      if (sleeve === 'Long')       return 'malamute-zielen.webp';    // long-sleeve shot
+      const short = { mieta:'husky-mieta.webp', sliwka:'husky-sliwka.webp', grafit:'malamut-sample.webp', zielen:'malamute-zielen.webp', czern:'lajka-ultralight.webp' };
+      return short[colour] || 'husky-mieta.webp';
+    }
+    function modelName(){
+      if (state.weight === 'UltraLight') return 'Lajka UltraLight';
+      return state.sleeve === 'Long' ? 'Malamute 2.0' : 'Husky 2.0';
+    }
+    function renderColourCounts(){
+      for (const k in COLOURS){
+        const c = COLOURS[k], pct = Math.min(100, Math.round(c.count/c.need*100));
+        const el = document.getElementById('cc-'+k);
+        if (el) el.textContent = c.count + ' · ' + pct + '%';
+      }
+    }
+    function renderColourStatus(){
+      const c = COLOURS[state.colour], pct = Math.min(100, Math.round(c.count/c.need*100));
+      const left = Math.max(0, c.need - c.count), done = c.count >= c.need;
+      const box = document.getElementById('colourStatus');
+      box.className = 'colour-status' + (done ? ' enough' : '');
+      box.innerHTML = done
+        ? `<b>${c.name}: ${c.count} picked.</b> Enough — this colour gets cut. <div class="bar"><i style="width:100%"></i></div>`
+        : `<b>${c.name}: ${c.count} of ${c.need} picked</b> — ${pct}% to a batch. ${left} more and we buy the cloth for this colour. <div class="bar"><i style="width:${pct}%"></i></div>`;
+    }
+    function refreshConfig(){
+      const c = COLOURS[state.colour];
+      const img = document.querySelector('#prevImg');
+      img.style.opacity = 0;
+      setTimeout(()=>{ img.src = 'assets/img/products/' + previewImg(); img.style.opacity = 1; }, 120);
+      document.querySelector('#prevCap').innerHTML = `<b>${modelName()}</b><br>${state.sleeve} sleeve · ${state.weight} · ${c.name}`;
+      document.querySelector('#sumColour').textContent = c.name;
+      document.querySelector('#sumSleeve').textContent = state.sleeve;
+      document.querySelector('#sumWeight').textContent = state.weight;
+      renderColourStatus();
+    }
+    document.querySelectorAll('input[name=colour]').forEach(r=>r.addEventListener('change',()=>{ state.colour=r.value; refreshConfig(); }));
+    document.querySelectorAll('input[name=sleeve]').forEach(r=>r.addEventListener('change',()=>{ state.sleeve=r.value; refreshConfig(); }));
+    document.querySelectorAll('input[name=weight]').forEach(r=>r.addEventListener('change',()=>{ state.weight=r.value; refreshConfig(); }));
+    renderColourCounts();
+
+    // ── populate piece ──
+    $('#sumName').textContent = P.name;
+    $('#sumSub').textContent = P.sub;
+    $('#sumTotal').textContent = eur(P.price);
+    $('#sumBal').textContent = eur(P.price - DEPOSIT);
+    $('#fullAmt').textContent = eur(P.price);
+    $('#depMath').textContent = `You pay €39 now. Balance €${P.price-DEPOSIT} when the run is sewn. Total €${P.price}. No surprises, no upsell.`;
+    if (P.seq === 8) $('#packNote').textContent = '8 exist. That’s the number.';
+
+    function refreshDue(){
+      const full = state.pay === 'full';
+      $('#sumDep').textContent = full ? '—' : eur(DEPOSIT);
+      $('#sumBal').textContent = full ? eur(0) : eur(P.price-DEPOSIT);
+      $('#sumDue').textContent = full ? eur(P.price) : eur(DEPOSIT);
+      const amt = full ? eur(P.price) : eur(DEPOSIT);
+      $('#lockAmt').textContent = amt; $('#claimAmt').textContent = amt;
+    }
+
+    // ── countdown ──
+    const CLOSE = new Date('2026-07-14T23:59:59');
+    function tick(){
+      const d = CLOSE - new Date();
+      const c=$('#count'), c2=$('#count2');
+      if(d<=0){ if(c)c.textContent='CLOSED'; if(c2)c2.textContent='closed'; return; }
+      const dd=Math.floor(d/864e5),hh=Math.floor(d%864e5/36e5),mm=Math.floor(d%36e5/6e4),ss=Math.floor(d%6e4/1e3);
+      const p=n=>String(n).padStart(2,'0');
+      if(c)  c.textContent=`${dd}d ${p(hh)}:${p(mm)}:${p(ss)}`;
+      if(c2) c2.textContent=`${dd}d ${p(hh)}:${p(mm)}`;
+    }
+    tick(); setInterval(tick,1000);
+
+    // ── step navigation ──
+    let step = 1;
+    function go(n){
+      step = n;
+      document.querySelectorAll('.step-panel').forEach(p=>p.classList.toggle('active', +p.dataset.panel===n));
+      document.querySelectorAll('.stepper .s').forEach(s=>{
+        const k=+s.dataset.s; s.classList.toggle('active',k===n); s.classList.toggle('done',k<n);
+      });
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    // size select
+    document.querySelectorAll('input[name=size]').forEach(r=>r.addEventListener('change',()=>{
+      state.size = r.value; $('#sumSize').textContent = r.value; $('#toDeposit').disabled=false;
+    }));
+    $('#toDeposit').addEventListener('click',()=>go(2));
+
+    // pay toggle
+    document.querySelectorAll('input[name=pay]').forEach(r=>r.addEventListener('change',()=>{ state.pay=r.value; refreshDue(); }));
+    $('#toDetails').addEventListener('click',()=>go(3));   // mock card capture
+    $('#toReview').addEventListener('click',()=>{
+      // build review
+      const full = state.pay==='full';
+      const rows = [
+        ['Piece', P.name],
+        ['Spec', `${modelName()} · ${state.sleeve} · ${state.weight}`],
+        ['Colour', COLOURS[state.colour].name],
+        ['Size', state.size||'—'],
+        [full?'Paid today':'Deposit today', full?eur(P.price):eur(DEPOSIT)],
+        ['Balance on dispatch', full?eur(0):eur(P.price-DEPOSIT)],
+        ['Ships', 'September batch'],
+        ['Drop', 'No.03 · closes Jul 14 · 92 of 100'],
+      ];
+      $('#reviewRows').innerHTML = rows.map(([k,v])=>`<div class="review-row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
+      $('#provNo').textContent = `No.__ of ${P.seq}`;
+      go(4);
+    });
+    $('#fConfirm').addEventListener('change',e=>$('#doClaim').disabled=!e.target.checked);
+
+    // back buttons
+    document.querySelectorAll('.back[data-back]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.back)));
+
+    // ── claim → process → confirm ──
+    $('#doClaim').addEventListener('click',()=>{
+      go(5); $('#procMsg').textContent='Pulling your number…';
+      setTimeout(()=>{
+        const full = state.pay==='full';
+        $('#flow').style.display='none';
+        $('#confirm').classList.add('show');
+        $('#bigNum').innerHTML = `You’re <b>No.${P.next}</b><br>of ${P.seq}.`;
+        $('#cfHead').textContent = `Drop No.03 — claimed.`;
+        const bal = full
+          ? `Paid in full — €${P.price}. No balance email; that’s the whole point of settling now.`
+          : `€39 down, €${P.price-DEPOSIT} when there’s an actual garment to charge it to.`;
+        $('#cfBody').innerHTML = `This morning it was imaginary. Now it’s on the cutting list in your size. ${bal} Ships in a September batch, with everyone else who refused the herd. Your number card travels with it.`;
+        // stamp animation on the number
+        const num=$('#bigNum'); num.style.transition='transform .35s'; num.style.transform='rotate(-3deg) scale(1.04)';
+        setTimeout(()=>{ num.style.transform='none'; }, 360);
+        window.scrollTo({top:0});
+      }, 900);
+    });
+
+    refreshDue();
+    refreshConfig();
+  </script>
+</body>
+</html>

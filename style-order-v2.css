@@ -1,0 +1,66 @@
+/* V2 "brud" skin for the reservation flow — overrides the v1 gallery order styles.
+   Same palette + Anton/Space Mono + grit as the v2 landing. Loaded AFTER style-order.css. */
+
+:root {
+  --bone:#E5DDCB; --wolf:#14110F; --blood:#BE2A1C;
+  --ash:#54514B; --hair:#54514B; --merino:#C99A2C; --snow:#E5DDCB;
+}
+
+body { font-family:'Space Mono', ui-monospace, monospace !important; }
+
+/* headings + numerals → Anton */
+h1,h2,h3,.headline,.step-panel h2,.rsv-confirm .num,.rsv-confirm h2,
+.summary .piece-name,.stepper .s,.dropno,.fund-card .raised,.fund-stats .s .n,
+.piece .price,.piece .pname,.size-grid label,.opt-tabs label,.wl-line button {
+  font-family:'Anton', Impact, sans-serif !important;
+  font-weight:400 !important; text-transform:uppercase; letter-spacing:.01em;
+}
+
+/* primary CTAs → blocky blood (match the landing) */
+.cta--blood, .btn--fund, .btn--blood {
+  background:var(--blood) !important; color:#fff !important; border:0 !important;
+  font-family:'Anton',sans-serif !important; padding:.7rem 1.3rem !important;
+  transform:rotate(-.6deg); transition:transform .12s, background .15s;
+}
+.cta--blood:hover, .btn--fund:hover { background:#8f1d13 !important; transform:rotate(0) scale(1.02); }
+.cta { font-family:'Space Mono',monospace; }
+
+/* stepper active = blood underline, heavier */
+.stepper .s.active { border-bottom-color:var(--blood); }
+.stepper .s .sn { color:var(--hair); }
+
+/* size / option chips → boxed, ink border */
+.size-grid label, .opt-tabs label { border:2px solid var(--ink) !important; border-radius:0 !important; }
+.size-grid input:checked + label, .opt-tabs input:checked + label { background:var(--ink) !important; color:var(--bone) !important; }
+
+/* swatch ring */
+.swatches input:checked + label .sw { box-shadow:0 0 0 2px var(--bone),0 0 0 4px var(--blood) !important; }
+
+/* status bar → hazard underline */
+.statusbar { border-bottom:3px solid var(--blood); }
+
+/* product preview frame → taped/bordered */
+.config .preview .frame { border:3px solid var(--ink) !important; }
+
+/* confirmation number stays blood, Anton */
+.rsv-confirm .num b { color:var(--blood) !important; }
+
+/* photocopy grain + dirt, like the landing */
+body::before { content:""; position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.12; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+body::after { content:""; position:fixed; inset:0; z-index:1; pointer-events:none; mix-blend-mode:multiply; opacity:.8;
+  background:
+    radial-gradient(58vw 48vh at 5% 2%, rgba(74,59,42,.20), transparent 62%),
+    radial-gradient(55vw 46vh at 97% 99%, rgba(20,17,15,.24), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='760'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.29 0 0 0 0 0.23 0 0 0 0 0.16 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  background-size: cover, cover, 760px 760px; }
+.rsv, .rsv-confirm, nav, .statusbar { position:relative; z-index:2; }
+
+/* per-colour counters + batch progress */
+.swatches label .cc { display:block; font-family:'Space Mono',monospace; font-size:.56rem; font-weight:700; color:var(--blood); letter-spacing:0; margin-top:.2rem; text-transform:none; }
+.colour-status { margin-top:1rem; font-size:.8rem; color:var(--ash); line-height:1.5; }
+.colour-status b { color:var(--wolf); }
+.colour-status .bar { height:8px; background:rgba(20,17,15,.1); border:2px solid var(--wolf); margin-top:.5rem; }
+.colour-status .bar > i { display:block; height:100%; background:var(--blood); transition:width .35s; }
+.colour-status.enough b { color:#2f7d2f; }
+.colour-status.enough .bar > i { background:#2f7d2f; }

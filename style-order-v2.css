@@ -29,9 +29,12 @@ h1,h2,h3,.headline,.step-panel h2,.rsv-confirm .num,.rsv-confirm h2,
 .stepper .s.active { border-bottom-color:var(--blood); }
 .stepper .s .sn { color:var(--hair); }
 
-/* size / option chips → boxed, ink border */
-.size-grid label, .opt-tabs label { border:2px solid var(--ink) !important; border-radius:0 !important; }
-.size-grid input:checked + label, .opt-tabs input:checked + label { background:var(--ink) !important; color:var(--bone) !important; }
+/* size / option chips → boxed, crisp dark border (was undefined --ink → looked white) */
+.size-grid label, .opt-tabs label { border:2px solid var(--wolf) !important; border-radius:0 !important; }
+.size-grid input:checked + label, .opt-tabs input:checked + label { background:var(--wolf) !important; color:var(--bone) !important; }
+.size-grid input:checked + label small, .opt-tabs input:checked + label small { color:rgba(229,221,203,.7) !important; }
+/* wider panel so size/option buttons sit on one line on big screens */
+.rsv-main { max-width:980px !important; }
 
 /* swatch ring */
 .swatches input:checked + label .sw { box-shadow:0 0 0 2px var(--bone),0 0 0 4px var(--blood) !important; }

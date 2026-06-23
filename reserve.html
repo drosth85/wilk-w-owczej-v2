@@ -59,6 +59,14 @@
             <!-- options -->
             <div class="opts">
               <div class="opt">
+                <span class="optlabel">Fit</span>
+                <div class="opt-tabs" id="genderTabs">
+                  <input type="radio" name="gender" id="gM" value="M" checked><label for="gM">Men<small>M</small></label>
+                  <input type="radio" name="gender" id="gK" value="K"><label for="gK">Women<small>K</small></label>
+                </div>
+              </div>
+
+              <div class="opt">
                 <span class="optlabel">Colour</span>
                 <div class="swatches" id="swatches">
                   <input type="radio" name="colour" id="cMieta" value="mieta" checked><label for="cMieta"><span class="sw" style="background:#2f8f86"></span>Mięta<small class="cc" id="cc-mieta"></small></label>
@@ -184,6 +192,7 @@
         <div class="piece-name" id="sumName">The Ride System</div>
         <div class="piece-sub" id="sumSub">Base + Jersey + Cap · Drop No.03</div>
         <div class="sum-list">
+          <div class="sum-row"><span class="k">Fit</span><span class="v" id="sumFit">Men’s</span></div>
           <div class="sum-row"><span class="k">Colour</span><span class="v" id="sumColour">Mięta</span></div>
           <div class="sum-row"><span class="k">Sleeve</span><span class="v" id="sumSleeve">Short</span></div>
           <div class="sum-row"><span class="k">Weight</span><span class="v" id="sumWeight">Full merino</span></div>
@@ -233,7 +242,7 @@
     const eur = n => '€' + n;
 
     // state
-    let state = { size:null, pay:'deposit', colour:'mieta', sleeve:'Short', weight:'Full merino' };
+    let state = { size:null, pay:'deposit', gender:'M', colour:'mieta', sleeve:'Short', weight:'Full merino' };
 
     // ── configurator ──
     // each colour = its own fabric run; it only gets sewn once enough people pick it.
@@ -247,10 +256,18 @@
     // pick the closest real photo for the chosen sleeve / weight / colour,
     // so the preview visibly changes when you change ANY of them.
     function previewImg(){
-      const { colour, sleeve, weight } = state;
+      const { gender, colour, sleeve, weight } = state;
+      if (gender === 'K'){            // women's photos
+        if (sleeve === 'Long') return 'women/k-malamute-zielen.webp';
+        if (weight === 'UltraLight') return 'husky-sliwka.webp';
+        return colour === 'zielen' ? 'women/k-malamute-zielen.webp'
+             : colour === 'sliwka' ? 'husky-sliwka.webp'
+             : 'women/k-malamute-miodowy.webp';
+      }
+      // men's photos
       if (weight === 'UltraLight') return 'lajka-ultralight.webp';   // the light build
       if (sleeve === 'Long')       return 'malamute-zielen.webp';    // long-sleeve shot
-      const short = { mieta:'husky-mieta.webp', sliwka:'husky-sliwka.webp', grafit:'malamut-sample.webp', zielen:'malamute-zielen.webp', czern:'lajka-ultralight.webp' };
+      const short = { mieta:'husky-mieta.webp', sliwka:'malamut-sample.webp', grafit:'malamut-sample.webp', zielen:'malamut-sample.webp', czern:'lajka-ultralight.webp' };
       return short[colour] || 'husky-mieta.webp';
     }
     function modelName(){
@@ -278,12 +295,15 @@
       const img = document.querySelector('#prevImg');
       img.style.opacity = 0;
       setTimeout(()=>{ img.src = 'assets/img/products/' + previewImg(); img.style.opacity = 1; }, 120);
-      document.querySelector('#prevCap').innerHTML = `<b>${modelName()}</b><br>${state.sleeve} sleeve · ${state.weight} · ${c.name}`;
+      const fit = state.gender === 'K' ? 'Women’s' : 'Men’s';
+      document.querySelector('#prevCap').innerHTML = `<b>${modelName()}</b><br>${fit} · ${state.sleeve} sleeve · ${state.weight} · ${c.name}`;
+      const sf = document.querySelector('#sumFit'); if (sf) sf.textContent = fit;
       document.querySelector('#sumColour').textContent = c.name;
       document.querySelector('#sumSleeve').textContent = state.sleeve;
       document.querySelector('#sumWeight').textContent = state.weight;
       renderColourStatus();
     }
+    document.querySelectorAll('input[name=gender]').forEach(r=>r.addEventListener('change',()=>{ state.gender=r.value; refreshConfig(); }));
     document.querySelectorAll('input[name=colour]').forEach(r=>r.addEventListener('change',()=>{ state.colour=r.value; refreshConfig(); }));
     document.querySelectorAll('input[name=sleeve]').forEach(r=>r.addEventListener('change',()=>{ state.sleeve=r.value; refreshConfig(); }));
     document.querySelectorAll('input[name=weight]').forEach(r=>r.addEventListener('change',()=>{ state.weight=r.value; refreshConfig(); }));
@@ -345,6 +365,7 @@
       const full = state.pay==='full';
       const rows = [
         ['Piece', P.name],
+        ['Fit', state.gender==='K'?'Women’s':'Men’s'],
         ['Spec', `${modelName()} · ${state.sleeve} · ${state.weight}`],
         ['Colour', COLOURS[state.colour].name],
         ['Size', state.size||'—'],
